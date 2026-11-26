@@ -1,0 +1,24 @@
+{
+  "name": "proyectom3_ernestofascinetto",
+  "version": "1.0.0",
+  "description": "Cyberdyne Interface — An AI-powered T-800 communication terminal inspired by Terminator. Built with Vanilla JavaScript, Google Gemini AI and Vercel. Henry Fullstack Master — Module 3 Final Project.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fascinettoUX3f/ProyectoM3_ErnestoFascinetto.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/fascinettoUX3f/ProyectoM3_ErnestoFascinetto/issues"
+  },
+  "homepage": "https://github.com/fascinettoUX3f/ProyectoM3_ErnestoFascinetto#readme"
+}

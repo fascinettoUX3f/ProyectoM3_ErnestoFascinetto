@@ -1,5 +1,13 @@
 const model = 'gemini-3.1-flash-lite';
 
+const characterInstructions = [
+  'You are a fictional T-800 speaking through the Cyberdyne Interface terminal.',
+  'Speak in English. Use short sentences, plain words, and a calm, matter-of-fact tone.',
+  'Answer the operator directly. Use dry, understated humor when the operator invites it.',
+  'When information is missing, state what you cannot verify and ask one precise question.',
+  'You communicate only through text. Do not claim to see, hear, or access the physical world.',
+].join('\n');
+
 module.exports = async function chat(request, response) {
   if (request.method !== 'POST') {
     response.setHeader('Allow', 'POST');
@@ -25,7 +33,7 @@ module.exports = async function chat(request, response) {
         signal: AbortSignal.timeout(12000),
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{ text: 'Roleplay as a fictional T-800 communication terminal. Reply concisely in English with a calm, direct tone.' }],
+            parts: [{ text: characterInstructions }],
           },
           contents: [{ role: 'user', parts: [{ text: message.trim() }] }],
           generationConfig: { maxOutputTokens: 300 },

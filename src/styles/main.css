@@ -1,0 +1,49 @@
+.chat {
+  max-width: 44rem;
+  margin: 2rem auto;
+  padding: 1.25rem;
+  background: #171a1c;
+  color: #eef0ed;
+}
+
+.chat-history {
+  max-height: 22rem;
+  overflow-y: auto;
+  border: 1px solid #686e70;
+  padding: 1rem;
+}
+
+.chat-history ol {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.chat-history strong {
+  color: #ffad80;
+}
+
+.chat-history p {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.chat-form input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.chat-form input,
+.chat-form button {
+  padding: 0.5rem;
+  font: inherit;
+}

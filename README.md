@@ -1,3 +1,49 @@
 # Cyberdyne Interface
 
-Cyberdyne Interface — An AI-powered T-800 communication terminal inspired by Terminator. Built with Vanilla JavaScript, Google Gemini AI and Vercel. Henry Fullstack Master — Module 3 Final Project.
+A retrofuturistic communication terminal inspired by the T-800 from *Terminator 2*. This is the final project for Module 3 of the Henry Fullstack Master.
+
+[Open the live demo](https://cyberdyne-interface.vercel.app/)
+
+## Features
+
+- Navigate between Home, Chat, and About without reloading the page.
+- Send a text message and get an in-character reply in English.
+- View the conversation while moving between pages. Reloading starts a new conversation.
+- See feedback while the chat is waiting for a reply or when a request fails.
+
+## Run locally
+
+Use Node.js 24.15 or later in the 24.x line and npm. From the repository root, install the locked dependencies:
+
+```bash
+npm ci
+```
+
+Copy the environment template if you have not created `.env.local` yet:
+
+```bash
+cp -n .env.example .env.local
+```
+
+Set `GEMINI_API_KEY` in `.env.local` to your key from [Google AI Studio](https://aistudio.google.com/apikey). Keep the key in this ignored local file.
+
+```bash
+npm run dev:api
+```
+
+Follow the Vercel CLI prompts if it asks you to sign in or link the folder to a project. Open the local URL printed in the terminal and select **Chat**. Use `npm run dev` when you only need the Vite frontend.
+
+## Test and build
+
+```bash
+npm test
+npm run build
+```
+
+The Vitest suite covers sending messages, waiting for a reply, blocking duplicate submissions, and handling errors. It uses simulated responses and runs without a Gemini key. Vite writes the production build to `dist/`.
+
+## How it works
+
+The vanilla JavaScript frontend uses the History API for navigation. The chat sends the current message to the Vercel Function at `/api/chat`. The function adds the T-800 character instructions, calls Gemini, and returns the reply. The Gemini key stays on the server.
+
+For a production deployment, set `GEMINI_API_KEY` in the Vercel project's **Production** environment. The rewrites in `vercel.json` let visitors open `/chat` and `/about` directly.

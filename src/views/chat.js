@@ -11,7 +11,7 @@ const messages = [
 export function renderChat() {
   return `
     <section class="chat" aria-labelledby="chat-title">
-      <h1 id="chat-title">Chat</h1>
+      <h1 id="chat-title">T-800 Chat</h1>
       <div class="chat-history" role="log" aria-label="Chat history">
         <ol></ol>
       </div>

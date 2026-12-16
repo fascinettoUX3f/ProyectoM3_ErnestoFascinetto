@@ -31,9 +31,13 @@ body {
   color: #ffd09a;
 }
 
-.terminal-panel {
+.terminal-panel,
+.chat-tabs {
   box-sizing: border-box;
   margin: 1rem;
+}
+
+.terminal-panel {
   padding: 1rem;
   border: 1px solid #41484a;
   border-top: 3px solid var(--terminal-accent);
@@ -180,8 +184,12 @@ body {
     padding-inline: 2rem;
   }
 
-  .terminal-panel {
+  .terminal-panel,
+  .chat-tabs {
     margin: 2rem;
+  }
+
+  .terminal-panel {
     padding: 1.5rem;
   }
 
@@ -208,9 +216,13 @@ body {
     padding-inline: 3rem;
   }
 
-  .terminal-panel {
+  .terminal-panel,
+  .chat-tabs {
     max-width: 56rem;
     margin: 3rem auto;
+  }
+
+  .terminal-panel {
     padding: 2rem;
   }
 

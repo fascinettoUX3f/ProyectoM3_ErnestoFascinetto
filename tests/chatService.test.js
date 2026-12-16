@@ -11,11 +11,11 @@ it('posts the message and returns the reply', async () => {
     { role: 'user', text: 'My name is Ernesto.' },
     { role: 'model', text: 'Acknowledged, Ernesto.' },
   ];
-  await expect(sendMessage('Can you hear me?', history)).resolves.toBe('Affirmative.');
+  await expect(sendMessage('Can you hear me?', history, 'bob1')).resolves.toBe('Affirmative.');
   expect(fetchMock).toHaveBeenCalledWith('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: 'Can you hear me?', history }),
+    body: JSON.stringify({ message: 'Can you hear me?', history, characterId: 'bob1' }),
   });
 });
 

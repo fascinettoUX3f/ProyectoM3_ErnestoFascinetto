@@ -4,6 +4,16 @@ A retrofuturistic communication terminal inspired by the T-800 from *Terminator 
 
 [Open the live demo](https://cyberdyne-interface.vercel.app/)
 
+## Screenshots
+
+### Home on desktop
+
+![Cyberdyne Interface home page on desktop](docs/screenshots/home-desktop.jpg)
+
+### Chat on mobile
+
+![T-800 avatar and conversation on mobile](docs/screenshots/chat-mobile.jpg)
+
 ## Features
 
 - Navigate between Home, Chat, and About without reloading the page.

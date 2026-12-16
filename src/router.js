@@ -4,7 +4,7 @@ import { renderAbout } from './views/about.js';
 import { renderNotFound } from './views/notFound.js';
 
 const routes = new Map([
-  ['/', { title: 'Home', render: renderHome }],
+  ['/home', { title: 'Home', render: renderHome }],
   ['/chat', { title: 'Chat', render: renderChat, mount: mountChat }],
   ['/about', { title: 'About', render: renderAbout }],
 ]);
@@ -13,7 +13,7 @@ const notFound = { title: 'Page not found', render: renderNotFound };
 
 export function startRouter(outlet) {
   function renderRoute({ focus = false } = {}) {
-    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    const path = window.location.pathname.replace(/\/+$/, '') || '/home';
     const route = routes.get(path) ?? notFound;
 
     document.title = `${route.title} | Cyberdyne Interface`;

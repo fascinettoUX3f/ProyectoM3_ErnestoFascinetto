@@ -44,6 +44,6 @@ The Vitest suite covers sending messages, waiting for a reply, blocking duplicat
 
 ## How it works
 
-The vanilla JavaScript frontend uses the History API for navigation. The chat sends the current message to the Vercel Function at `/api/chat`. The function adds the T-800 character instructions, calls Gemini, and returns the reply. The Gemini key stays on the server.
+The vanilla JavaScript frontend uses the History API for navigation. The chat sends the current message and completed exchanges to the Vercel Function at `/api/chat`. The function adds the T-800 character instructions, calls Gemini, and returns the reply. The Gemini key stays on the server.
 
 For a production deployment, set `GEMINI_API_KEY` in the Vercel project's **Production** environment. The rewrites in `vercel.json` let visitors open `/chat` and `/about` directly.

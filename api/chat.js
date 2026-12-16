@@ -14,10 +14,23 @@ module.exports = async function chat(request, response) {
     return response.status(405).json({ error: 'Use POST to send a message.' });
   }
 
-  const message = request.body?.message;
+  const { message, history = [] } = request.body ?? {};
   if (typeof message !== 'string' || !message.trim() || message.length > 2000) {
     return response.status(400).json({ error: 'Enter a message of 1 to 2000 characters.' });
   }
+
+  const validHistory = Array.isArray(history) && history.length % 2 === 0 &&
+    history.every((turn, index) =>
+      turn?.role === (index % 2 === 0 ? 'user' : 'model') &&
+      typeof turn.text === 'string' && turn.text.trim() &&
+      (turn.role !== 'user' || turn.text.length <= 2000),
+    );
+  if (!validHistory) {
+    return response.status(400).json({ error: 'The conversation history is invalid.' });
+  }
+
+  const contents = history.map(({ role, text }) => ({ role, parts: [{ text }] }));
+  contents.push({ role: 'user', parts: [{ text: message.trim() }] });
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -35,7 +48,7 @@ module.exports = async function chat(request, response) {
           systemInstruction: {
             parts: [{ text: characterInstructions }],
           },
-          contents: [{ role: 'user', parts: [{ text: message.trim() }] }],
+          contents,
           generationConfig: { maxOutputTokens: 300 },
         }),
       },

@@ -4,6 +4,7 @@ import { sendMessage } from '../services/chatService.js';
 
 let pending = false;
 let feedback = '';
+const conversation = [];
 const messages = [
   { sender: 'T-800', text: 'Communication channel open.' },
 ];
@@ -54,7 +55,8 @@ export function mountChat(outlet) {
     input.focus();
 
     try {
-      const reply = await sendMessage(text);
+      const reply = await sendMessage(text, [...conversation]);
+      conversation.push({ role: 'user', text }, { role: 'model', text: reply });
       messages.push({ sender: 'T-800', text: reply });
       feedback = '';
     } catch (error) {

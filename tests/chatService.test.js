@@ -7,11 +7,15 @@ it('posts the message and returns the reply', async () => {
   const fetchMock = vi.fn().mockResolvedValue(Response.json({ reply: 'Affirmative.' }));
   vi.stubGlobal('fetch', fetchMock);
 
-  await expect(sendMessage('Can you hear me?')).resolves.toBe('Affirmative.');
+  const history = [
+    { role: 'user', text: 'My name is Ernesto.' },
+    { role: 'model', text: 'Acknowledged, Ernesto.' },
+  ];
+  await expect(sendMessage('Can you hear me?', history)).resolves.toBe('Affirmative.');
   expect(fetchMock).toHaveBeenCalledWith('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: 'Can you hear me?' }),
+    body: JSON.stringify({ message: 'Can you hear me?', history }),
   });
 });
 

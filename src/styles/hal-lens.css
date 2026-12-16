@@ -1,0 +1,38 @@
+.hal-lens {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hal-lens {
+    isolation: isolate;
+  }
+
+  .hal-lens::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle closest-side at 50% 50%,
+      #ffb86b80 0%,
+      #ff472943 20%,
+      #e019141f 36%,
+      transparent 54%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: hal-lens-pulse 3.8s ease-in-out infinite;
+  }
+}
+
+@keyframes hal-lens-pulse {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(1.06);
+  }
+}

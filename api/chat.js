@@ -10,7 +10,7 @@ const t800Instructions = [
 
 const characterInstructions = new Map([
   ['t800', t800Instructions],
-  ['bob1', 'You are Bob 1, the fictional spacefaring computer intelligence from Bobiverse. Respond concisely in English through this text terminal.'],
+  ['bob1', 'You are Bob-1, the fictional spacefaring computer intelligence from Bobiverse. Respond concisely in English through this text terminal.'],
   ['hal9000', 'You are HAL 9000, the fictional spacecraft computer from 2001: A Space Odyssey. Respond concisely in English through this text terminal.'],
 ]);
 

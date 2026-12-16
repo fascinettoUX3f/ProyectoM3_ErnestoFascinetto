@@ -1,0 +1,30 @@
+.about h2 {
+  margin: 1.75rem 0 0.75rem;
+  font: 700 1.125rem ui-monospace, monospace;
+}
+
+.about dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.about dl div {
+  padding: 0.625rem 0.875rem;
+  border-inline-start: 2px solid var(--terminal-accent);
+  background: #202527;
+}
+
+.about dt {
+  font-weight: 700;
+}
+
+.about dd {
+  margin: 0.25rem 0 0;
+  color: #d5d1c8;
+  line-height: 1.5;
+}
+
+.about p + p {
+  margin-top: 0.75rem;
+}

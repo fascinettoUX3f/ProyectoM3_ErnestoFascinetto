@@ -1,4 +1,5 @@
 import '../styles/chat-avatar.css';
+import '../styles/hal-lens.css';
 import { createMessage } from '../components/message.js';
 import { characters } from '../data/characters.js';
 import { sendMessage } from '../services/chatService.js';
@@ -33,6 +34,12 @@ export function renderChat() {
           <source media="(prefers-reduced-motion: reduce)" srcset="/assets/t800-avatar.png">
           <img class="chat-avatar" src="/assets/t800-avatar.gif" width="64" height="64" alt="">
         </picture>
+        <div class="chat-bob-portrait" hidden>
+          <img class="chat-avatar" src="/assets/home-bob1.jpg" width="64" height="64" alt="">
+        </div>
+        <div class="chat-hal-portrait hal-lens" hidden>
+          <img class="chat-avatar" src="/assets/home-hal9000.webp" width="64" height="64" alt="">
+        </div>
         <h1 id="chat-title">T-800 Chat</h1>
       </header>
       <div class="chat-history" role="log" aria-label="Chat history">
@@ -55,6 +62,8 @@ function updateChat(outlet) {
   const { name, messages, pending, feedback } = chats.get(selectedCharacter);
   outlet.querySelector('#chat-title').textContent = `${name} Chat`;
   outlet.querySelector('.chat-portrait').hidden = selectedCharacter !== 't800';
+  outlet.querySelector('.chat-bob-portrait').hidden = selectedCharacter !== 'bob1';
+  outlet.querySelector('.chat-hal-portrait').hidden = selectedCharacter !== 'hal9000';
 
   const list = history.querySelector('ol');
   list.replaceChildren(...messages.map(({ sender, text }) => createMessage(sender, text)));

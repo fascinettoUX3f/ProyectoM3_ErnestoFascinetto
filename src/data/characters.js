@@ -9,9 +9,9 @@ export const characters = [
   {
     id: 'bob1',
     homePortrait: '/assets/home-bob1.jpg',
-    name: 'Bob 1',
+    name: 'Bob-1',
     description: 'A digitized human exploring the stars in Bobiverse.',
-    greeting: 'Bob 1 online. What are we working on?',
+    greeting: 'Bob-1 online. What are we working on?',
   },
   {
     id: 'hal9000',

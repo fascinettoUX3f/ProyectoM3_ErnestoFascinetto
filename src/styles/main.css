@@ -11,13 +11,16 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  padding: 0.5rem 1rem;
   border-bottom: 1px solid #34393b;
   background: #191c1e;
 }
 
 #site-header nav a {
-  padding: 0.55rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
   color: #d5d1c8;
   text-decoration: none;
 }
@@ -29,9 +32,9 @@ body {
 }
 
 .terminal-panel {
-  max-width: 52rem;
-  margin: clamp(1rem, 5vw, 4rem) auto;
-  padding: clamp(1rem, 4vw, 2rem);
+  box-sizing: border-box;
+  margin: 1rem;
+  padding: 1rem;
   border: 1px solid #41484a;
   border-top: 3px solid var(--terminal-accent);
   background: #1a1e20;
@@ -41,7 +44,8 @@ body {
 .terminal-panel h1 {
   margin: 0 0 1.25rem;
   font-family: ui-monospace, monospace;
-  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
 .terminal-page p {
@@ -68,8 +72,7 @@ body {
 }
 
 .chat-history {
-  min-height: 12rem;
-  max-height: min(24rem, 48vh);
+  max-height: clamp(8rem, 40svh, 20rem);
   overflow-y: auto;
   border: 1px solid #41484a;
   padding: clamp(0.75rem, 3vw, 1.25rem);
@@ -86,7 +89,7 @@ body {
 
 .chat-message {
   width: fit-content;
-  max-width: 85%;
+  max-width: 95%;
   box-sizing: border-box;
   padding: 0.75rem 1rem;
   border-inline-start: 2px solid var(--terminal-accent);
@@ -117,7 +120,7 @@ body {
 
 .chat-form {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.625rem;
   margin-top: 1.25rem;
 }
@@ -172,8 +175,46 @@ body {
   font-size: 0.9rem;
 }
 
-@media (max-width: 56rem) {
+@media (min-width: 40rem) {
+  #site-header nav {
+    padding-inline: 2rem;
+  }
+
   .terminal-panel {
-    margin-inline: 1rem;
+    margin: 2rem;
+    padding: 1.5rem;
+  }
+
+  .terminal-panel h1 {
+    font-size: 1.75rem;
+  }
+
+  .chat-history {
+    min-height: 12rem;
+    max-height: min(24rem, 48svh);
+  }
+
+  .chat-message {
+    max-width: 85%;
+  }
+
+  .chat-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  #site-header nav {
+    padding-inline: 3rem;
+  }
+
+  .terminal-panel {
+    max-width: 56rem;
+    margin: 3rem auto;
+    padding: 2rem;
+  }
+
+  .terminal-panel h1 {
+    font-size: 2rem;
   }
 }

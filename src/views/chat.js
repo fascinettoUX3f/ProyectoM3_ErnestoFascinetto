@@ -1,3 +1,4 @@
+import '../styles/chat-avatar.css';
 import { createMessage } from '../components/message.js';
 
 import { sendMessage } from '../services/chatService.js';
@@ -12,7 +13,13 @@ const messages = [
 export function renderChat() {
   return `
     <section class="chat terminal-panel" aria-labelledby="chat-title">
-      <h1 id="chat-title">T-800 Chat</h1>
+      <header class="chat-heading">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/assets/t800-avatar.png">
+          <img class="chat-avatar" src="/assets/t800-avatar.gif" width="64" height="64" alt="">
+        </picture>
+        <h1 id="chat-title">T-800 Chat</h1>
+      </header>
       <div class="chat-history" role="log" aria-label="Chat history">
         <ol></ol>
       </div>

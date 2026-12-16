@@ -34,9 +34,10 @@ export function renderChat() {
           <source media="(prefers-reduced-motion: reduce)" srcset="/assets/t800-avatar.png">
           <img class="chat-avatar" src="/assets/t800-avatar.gif" width="64" height="64" alt="">
         </picture>
-        <div class="chat-bob-portrait" hidden>
-          <img class="chat-avatar" src="/assets/home-bob1.jpg" width="64" height="64" alt="">
-        </div>
+        <picture class="chat-bob-portrait" hidden>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/assets/home-bob1.jpg">
+          <img class="chat-avatar" src="/assets/bob1-avatar.gif" width="64" height="64" alt="">
+        </picture>
         <div class="chat-hal-portrait hal-lens" hidden>
           <img class="chat-avatar" src="/assets/home-hal9000.webp" width="64" height="64" alt="">
         </div>

@@ -14,25 +14,25 @@
     inset: 0;
     background: radial-gradient(
       circle closest-side at 50% 50%,
-      #ffb86b80 0%,
-      #ff472943 20%,
-      #e019141f 36%,
-      transparent 54%
+      #fff0b8ee 0%,
+      #ff5729ca 17%,
+      #f31d138c 33%,
+      transparent 57%
     );
     mix-blend-mode: screen;
     pointer-events: none;
-    animation: hal-lens-pulse 3.8s ease-in-out infinite;
+    animation: hal-lens-pulse 3.2s ease-in-out infinite;
   }
 }
 
 @keyframes hal-lens-pulse {
   0%, 100% {
-    opacity: 0.1;
-    transform: scale(0.94);
+    opacity: 0.05;
+    transform: scale(0.84);
   }
 
   50% {
-    opacity: 0.7;
-    transform: scale(1.06);
+    opacity: 0.95;
+    transform: scale(1.14);
   }
 }

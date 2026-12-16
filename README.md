@@ -8,11 +8,11 @@ A retrofuturistic communication terminal inspired by the T-800 from *Terminator 
 
 ### Home on desktop
 
-![Cyberdyne Interface home page on desktop](docs/screenshots/home-desktop.jpg)
+![Home on desktop with character cards for T-800, Bob-1, and HAL 9000](docs/screenshots/home-desktop.jpg)
 
 ### Chat on mobile
 
-![T-800 avatar and conversation on mobile](docs/screenshots/chat-mobile.jpg)
+![Bob-1 avatar and conversation on mobile with character tabs](docs/screenshots/chat-mobile.jpg)
 
 ## Features
 
